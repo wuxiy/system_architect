@@ -1,67 +1,87 @@
 # AGENTS.md
 
-Guidance for ZCode agents working in this repository.
+供 AI 编码助手（ZCode 等）阅读的本仓库工作指南。读者默认对本项目一无所知。
 
-## What this repo is
+## 项目概况
 
-A **content / documentation repository** (not a software project) for the Chinese
-**系统架构设计师 (System Architect)** certification exam (软考高级). All content is in
-**Simplified Chinese**. Maintained since 2018; git remote is
-`github.com/wuxiy/system_architect.git`. There is **no build, test, lint, or typecheck** —
-edits are to Markdown, plain-text link files, and images.
+这是一个**内容 / 文档仓库**（不是软件项目），面向中国**系统架构设计师（软考高级）**考试
+的备考资料导航。全部内容使用**简体中文**。自 2018 年起维护。
 
-## Directory layout
+- 原始上游仓库：`github.com/xxlllq/system_architect.git`（remote 名 `upstream`）
+- 当前 fork：`github.com/wuxiy/system_architect.git`（remote 名 `origin`）
+- 本地有两个分支：`master`（与上游一致的内容分支）和 `gh-pages`（当前检出分支，
+  用于 GitHub Pages 在线阅读）。**改动前先确认自己在哪个分支**。
 
-Top-level folders use a **numbered Chinese naming convention** — preserve it exactly when
-adding files (the order is meaningful):
+**没有构建、测试、lint 或类型检查**。编辑对象是 Markdown、纯文本链接文件（`.txt`）
+和图片。二进制教材（PDF、DOCX）不入库，通过外链获取。
 
-- `1. 视频…` – video course links (`视频教程.txt` → external URL)
-- `2. 教材…` – textbook/syllabus links
-- `3. 历年真题及解析【2009-2025年】` – past exams (comprehensive knowledge / case analysis / essay)
-- `4. 论文【真题范文+模板】` – essay exemplars & templates
-- `5. 讲义` – lecture notes links
-- `7. 其他备考资料`, `8. 备考心得` – other prep material and study-experience writeups
-- `9.1. 刷题软件`, `9.2. 机考系统操作指南` – quiz apps and the computer-based-exam guide (PDFs)
-- `群通过人数/` – pass-count records by year
-- `资源保护记录/` – **copyright / anti-piracy enforcement log** (see below)
-- `项目图片/` – images referenced by README
+## 技术栈与"运行架构"
 
-Most resource folders contain a **`.txt` file with an external link** (commonly `https://fchxxn.com/exam`)
-plus preview **`.png`/`.jpg` images**. Binary teaching materials (PDFs, DOCX) are hosted
-off-repo and reached via those links.
+- **GitHub Pages / Jekyll**：使用**自定义极简文档布局**（`_layouts/default.html` +
+  `assets/css/style.css`，浅色/深色跟随系统），不依赖外部主题，由 GitHub 自动构建，
+  **无本地构建步骤**。
+- **`index.md`** 是站点首页（带 front matter：`layout: default`），按分类直链到各
+  资源文件。标题用 `{#锚点}` 显式声明 id，供布局里的 JS 自动生成目录。
+- `_config.yml` 的 `exclude` 列表排除了 `UpdateLog.md`、`资源保护记录`、`AGENTS.md`、
+  `PRODUCT.md` 等纯仓库管理文件，使它们不出现在站点中。**新增仓库管理类文件时，同步加入 exclude**。
+- **GitHub Pages 不提供目录浏览**：直接链接文件夹会 404。`index.md` 中所有链接必须
+  指向**具体文件**（`.txt` / `.png` / `.pdf`），并对中文与空格做 URL 编码（`%20` 等）。
+  这是最近一次修复（commit `96faeaa`）的原因，不要再退回目录链接。
 
-## Files that must stay in sync
+## 目录结构与内容组织
 
-- **`README.md`** — main landing page (GitHub-rendered). Contains the recent update list
-  on top, with older entries inside a `<details>` block; image tables; exam-registration
-  links; pass-count tables.
-- **`UpdateLog.md`** — full chronological update history. When adding a new update entry,
-  add it to **both** `README.md` (recent section, or move older ones into `<details>`) and
-  `UpdateLog.md` (top of list). The two intentionally overlap.
+顶层文件夹采用**带编号的中文命名约定**，顺序本身有意义，新增文件时必须原样保留：
 
-## Conventions & gotchas
+- `1. 视频…` — 视频课程链接（`视频教程.txt` → `https://fchxxn.com/exam`）
+- `2. 教材…` — 教材/大纲链接（`阿里云盘链接.txt`）
+- `3. 历年真题及解析【2009-2025年】` — 历年真题（综合知识 / 案例分析 / 论文）预览图 + 链接
+- `4. 论文【真题范文+模板】` — 论文范文与模板
+- `5. 讲义` — 讲义链接
+- `7. 其他备考资料`、`8. 备考心得` — 其他资料与备考心得（按年份分子目录）
+- `9.1. 刷题软件`、`9.2. 机考系统操作指南` — 刷题渠道与机考指南（仅有的两个 PDF 直接入库）
+- `群通过人数/` — 各年份 QQ 群通过人数记录（`.md` + 截图）
+- `资源保护记录/` — **版权维权记录**（见下文"版权敏感性"）
+- `项目图片/` — README 引用的图片（含 `animation/` 子目录）
 
-- **`.gitattributes`**: `*.pdf` and `*.word` are forced to `linguist-language=html` so
-  GitHub doesn't misclassify the repo's language stats. Keep this rule.
-- **Markdown** uses GitHub-specific HTML (`<div align="center">`, `<kbd>`, `<details>`,
-  emoji shortcodes like `:point_right:`) and relative image paths (`项目图片/...` or
-  `https://fchxxn.com/img/git/...`). Match the surrounding style.
-- **Images**: commit preview images into the relevant folder (often `项目图片/`) and
-  reference them with relative paths. Remote images use `?version=`/`&v=` cache-bust params.
-- **Filenames and folder names contain spaces, full-width brackets `【】`, and Chinese
-  characters** — always quote paths in shell commands.
-- **Commit messages** (per git history) are Chinese, prefixed with `#` and usually include
-  the update description plus `https://fchxxn.com/exam`. Follow that style.
+大多数资源文件夹包含一个**指向外部链接的 `.txt` 文件**（常见为 `https://fchxxn.com/exam`
+或阿里云盘链接）加上若干预览图（`.png`/`.jpg`）。
 
-## Copyright sensitivity — read before editing
+## 必须保持同步的文件
 
-This repo tracks unauthorized reselling in `资源保护记录/` (anti-piracy / 维权 log).
-**Do not** copy, move, or "mirror" large amounts of resource content into the repo, and do
-not add new external download links beyond what the maintainer provides. When asked to
-"add resources," prefer updating the existing `.txt` link files or the README pointers
-rather than committing third-party material. If a change looks like it could enable
-redistribution of paid content, flag it to the user before proceeding.
+- **`README.md`** — 主落地页（GitHub 渲染）。顶部是最近更新列表，较早条目收进
+  `<details>` 折叠块；另有图片表格、报名入口链接、通过人数表格。
+- **`UpdateLog.md`** — 完整按时间倒序的更新历史。新增更新条目时**两处都要加**：
+  `README.md`（顶部近期区，必要时把旧条目移入 `<details>`）和 `UpdateLog.md`（列表
+  顶部）。两文件有意重叠。
+- **`index.md`** — gh-pages 站点首页。若新增/移动/重命名资源文件，这里的直链也要
+  同步更新，否则 Pages 上 404。
 
-## Working directory note
+## 约定与注意事项
 
-Default branch is `master`. Commit only when the user asks; branch first if on `master`.
+- **`.gitattributes`**：`*.pdf` 和 `*.word` 被强制标记为 `linguist-language=html`，
+  避免 GitHub 误判仓库语言统计。**保留此规则**。
+- **Markdown 风格**：使用 GitHub 特有的 HTML（`<div align="center">`、`<kbd>`、
+  `<details>`、`:point_right:` 等 emoji shortcode）和相对图片路径（`项目图片/...`）
+  或远程图床（`https://fchxxn.com/img/git/...`，常带 `?version=`/`&v=` 缓存刷新参数）。
+  编辑时与周围风格保持一致。
+- **图片**：预览图提交到对应文件夹（常在 `项目图片/`），用相对路径引用。
+- **文件名含空格、全角括号 `【】` 和中文字符** — shell 命令中务必给路径加引号；
+  在 `index.md` 中引用时必须 URL 编码。
+- **提交信息**（参照 git 历史）：中文，以 `#` 开头，通常包含更新内容描述和
+  `https://fchxxn.com/exam`。保持该风格。
+- **测试与验证**：本仓库无测试。验证手段是：Markdown 在 GitHub 上渲染正常、
+  图片相对路径有效、`index.md` 链接在 Pages 上不 404。
+
+## 版权敏感性 —— 编辑前必读
+
+本仓库在 `资源保护记录/` 中跟踪盗卖行为（维权日志）。**不要**把大量第三方资源内容
+复制、搬运或"镜像"进仓库，也不要新增维护者提供之外的外部下载链接。被要求"添加资源"
+时，优先更新已有的 `.txt` 链接文件或 README/index 中的指引，而不是把第三方材料提交
+入库。如果某项改动看起来可能助长付费内容的传播，**先向用户指出再继续**。
+
+## 分支与提交工作流
+
+- 默认（内容）分支是 `master`；`gh-pages` 分支承载 `_config.yml` + `index.md` 的
+  在线阅读站点。**只有用户明确要求时才提交**；在 `master` 上工作时先建分支。
+- 向 `upstream`（xxlllq）同步上游更新前先与用户确认方向（push 到 fork 的 `origin`
+  还是处理 upstream 的 PR）。

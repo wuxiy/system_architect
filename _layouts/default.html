@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="站外导航">
+        <a href="https://fchxxn.com/exam">资料获取入口</a>
+        <a href="https://github.com/wuxiy/system_architect">GitHub 仓库</a>
+        <a href="https://www.ruankao.org.cn/">软考官网</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="toc" aria-label="页面目录">
+      <details class="toc__panel" open>
+        <summary class="toc__title">本页目录</summary>
+        <nav id="toc-nav" class="toc__nav"><!-- JS 由正文标题自动生成 --></nav>
+      </details>
+    </aside>
+
+    <main id="main-content" class="content">
+      {{ content }}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>内容由仓库自动生成 · 完整更新历史见 <a href="https://github.com/wuxiy/system_architect/blob/gh-pages/UpdateLog.md">UpdateLog.md</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('toc-nav');
+      var headings = document.querySelectorAll('#main-content h2[id], #main-content h3[id]');
+      if (!nav || !headings.length) return;
+
+      var list = document.createElement('ul');
+      var links = [];
+      headings.forEach(function (h) {
+        var li = document.createElement('li');
+        li.className = h.tagName === 'H3' ? 'toc-item toc-item--sub' : 'toc-item';
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        list.appendChild(li);
+        links.push({ el: h, link: a });
+      });
+      nav.appendChild(list);
+
+      // 桌面端默认展开，移动端默认收起，避免长目录把正文顶出首屏
+      var panel = document.querySelector('.toc__panel');
+      if (panel && window.matchMedia('(max-width: 63.99rem)').matches) {
+        panel.removeAttribute('open');
+      }
+
+      // 滚动高亮当前小节
+      if ('IntersectionObserver' in window) {
+        var current = null;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var item = links.find(function (l) { return l.el === entry.target; });
+            if (!item || item === current) return;
+            if (current) current.link.classList.remove('is-active');
+            item.link.classList.add('is-active');
+            current = item;
+          });
+        }, { rootMargin: '-4.5rem 0px -70% 0px' });
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+    })();
+  </script>
+</body>
+</html>
