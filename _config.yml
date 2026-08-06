@@ -1,0 +1,31 @@
+# GitHub Pages / Jekyll 配置 —— 让仓库以网站形式阅读
+# 选了 jekyll-theme-cayman，无需构建步骤（GitHub 自动构建）。
+
+title: "系统架构设计师 · 备考资料"
+description: "系统架构设计师（软考高级）复习资料导航 —— 2009-2025 真题、教材、视频、论文、讲义。"
+lang: zh-CN
+
+# 使用 GitHub Pages 自带的主题，零构建、稳定可用
+theme: jekyll-theme-cayman
+
+# 以 Markdown 作为主页（index.md 自动渲染为站点首页）
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# 排除更新日志、维权记录等纯仓库管理文件出现在站点导航里
+exclude:
+  - UpdateLog.md
+  - 资源保护记录
+  - AGENTS.md
+  - .git
+  - .gitattributes
+
+# 文章/资料目录（可选，留空使用默认）
+permalink: pretty
+
+markdown: kramdown
+kramdown:
+  input: GFM
